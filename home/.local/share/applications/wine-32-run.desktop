@@ -1,0 +1,8 @@
+[Desktop Entry]
+Comment=Run with Wine
+Exec=WINEPREFIX=~/.wine wine %f
+Icon=applications-games
+MimeType=application/x-ms-dos-executable;
+Name=Wine 32 Runner
+NoDisplay=true
+Type=Application

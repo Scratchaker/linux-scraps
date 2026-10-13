@@ -1,0 +1,8 @@
+[Desktop Entry]
+Comment=Run with Wine 64
+Exec=WINEPREFIX=~/.wine64 WINEARCH=win64 wine %f
+Icon=applications-games
+MimeType=application/x-ms-dos-executable;
+Name=Wine 64 Runner
+NoDisplay=true
+Type=Application
