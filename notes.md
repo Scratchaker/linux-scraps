@@ -16,5 +16,5 @@ flatpak override --user --filesystem=$HOME/.themes:ro
 flatpak override --user --filesystem=$HOME/.local/share/themes:ro
 flatpak override --user --filesystem=/usr/share/themes:ro
 # Install Breeze theme
-flatpak install flathub org.gtk.Gtk3theme.Breeze
+flatpak install flathub org.gtk.Gtk3theme.Breeze org.gtk.Gtk3theme.Breeze-Dark
 ```
