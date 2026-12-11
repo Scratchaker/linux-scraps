@@ -2,6 +2,16 @@
 
 # Set capture method to 'XDG Portal' in Sunshine config > Advanced > Force a Specific Capture Method
 
+# Unlock
+LOCK_TO_SDDM=${LOCK_TO_SDDM:-0}
+if [ "$LOCK_TO_SDDM" == "0" ]; then
+  loginctl unlock-session
+else
+  SID=$(loginctl show-user "$USER" -p Display --value)
+  loginctl activate "$SID"
+  loginctl unlock-session "$SID"
+fi
+
 # Get client resolution
 WIDTH="${SUNSHINE_CLIENT_WIDTH:-1920}"
 HEIGHT="${SUNSHINE_CLIENT_HEIGHT:-1080}"
@@ -23,6 +33,3 @@ mapfile -t PHYS < <(kscreen-doctor -j | jq -r '.outputs[] | select(.connected an
 ARGS=()
 for o in "${PHYS[@]}"; do ARGS+=("output.${o}.disable"); done
 kscreen-doctor "${ARGS[@]}"
-
-# Unlock
-loginctl unlock-session
