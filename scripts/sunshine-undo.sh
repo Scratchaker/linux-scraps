@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
 
-# Lock
-loginctl lock-session
-
 # Enable physical outputs
 echo "Enabling physical outputs..."
 mapfile -t PHYS < <(kscreen-doctor -j | jq -r '.outputs[] | select(.connected and (.name | startswith("Virtual-") | not)) | .name')
@@ -22,3 +19,11 @@ fi
 # Restart audio server
 echo "Restarting audio.."
 systemctl --user restart pipewire pipewire-pulse wireplumber
+
+# Lock
+LOCK_TO_SDDM=${LOCK_TO_SDDM:-0}
+if [ "$LOCK_TO_SDDM" == "0" ]; then
+  loginctl lock-session
+else
+  qdbus6 org.freedesktop.ScreenSaver /ScreenSaver Lock && busctl --system call org.freedesktop.DisplayManager "${XDG_SEAT_PATH:-/org/freedesktop/DisplayManager/Seat0}" org.freedesktop.DisplayManager.Seat SwitchToGreeter
+fi
